@@ -76,7 +76,7 @@ end
 function event(self, event, line)
    local now = gettimeofday()
 
-   local f = string_sub(debug.getinfo(3).source,2)
+   local f = string_gsub(debug.getinfo(3).source, "^@", "")
    for i=1,#self.ignore do
       if string_find(f, self.ignore[i], 1, true) then
          return
